@@ -114,7 +114,7 @@ with tabs[2]:
                             }, key="inv_editor")
     edited = edited.merge(res.inventory[["medicine", "unit_price"]], on="medicine")
     live_risk = build_risk_table(res.forecasts, ev["residuals"], edited.fillna(0))
-    st.plotly_chart(charts.risk_bar(live_risk), width="stretch")
+    st.plotly_chart(charts.risk_bar(live_risk), width="stretch", key="risk2")
     out = live_risk[["medicine", "risk_level", "stockout_probability", "weeks_of_cover", "risk_window_weeks",
                      "expected_window_demand", "reorder_point", "suggested_order_qty"]].copy()
     out["stockout_probability"] = (out["stockout_probability"] * 100).round(0)
